@@ -15,8 +15,24 @@
 
 
 <style>
+/* منع تأثير الدارك مود على SVG */
+.no-dark-svg {
+    filter: white !important;
+}
 
+/* لو SVG inline */
+.no-dark-svg svg {
+    fill: #fff !important;
+    stroke: #fff !important;
+}
 
+.status.processing .status-img {
+    width: 16px;   /* عرض الصورة */
+    height: 16px;
+    
+    /* هذا الفلتر سيحول لون الصورة الأسود إلى الأزرق الغامق (#1e40af) */
+    filter: invert(18%) sepia(96%) saturate(3855%) hue-rotate(225deg) brightness(91%) contrast(97%);
+}
 
 /* الألوان الافتراضية للوضع الغامق */
 body.dark-theme {
@@ -83,7 +99,7 @@ body.dark-theme select {
 .db-stat-row {
     display: flex;
     align-items: center;
-
+gap:8px;
     width: 100%;
 }
 
@@ -279,7 +295,7 @@ body.dark-theme select {
             gap: 5px;
             flex-direction: row-reverse; /* لعكس العملة والرقم */
         }
-        
+
         .currency {
             font-size: 18px;
             font-weight: 700;
@@ -342,7 +358,7 @@ body.dark-theme select {
             gap: 4px;
             z-index: 10;
         }
-        
+
         /* الدائرة الحمراء تحت التلميح */
         .tooltip-dot {
             position: absolute;
@@ -488,7 +504,41 @@ body.dark-theme select {
     z-index: 100;
     white-space: nowrap;
 }
+/* 1. تنسيق الجدول الأساسي */
+.rounded-table {
+    width: 100%;
+    /* ضروري جداً للحواف الدائرية */
+    border-collapse: separate; 
+    border-spacing: 0; 
+    
+    /* شكل الحواف الدائرية */
+    border-radius: 16px; 
+    overflow: hidden; /* لقص الزوايا الحادة للعناصر الداخلية */
+    
+    /* الإطار الخارجي */
+    border: 1px solid #e2e8f0; 
+    background-color: white;
+}
 
+/* 2. تنسيق الخلايا والرأس (الخطوط الداخلية) */
+.rounded-table th, 
+.rounded-table td {
+    padding: 16px; /* مسافة مريحة */
+    border-bottom: 1px solid #e2e8f0; /* خط فاصل تحت كل صف */
+    text-align: right; /* عشان المحتوى عربي */
+}
+
+/* 3. إزالة الخط السفلي من آخر صف (عشان ما يخرب الدوران من تحت) */
+.rounded-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* 4. تنسيق الهيدر (اختياري: لإعطاء خلفية رمادية خفيفة للرأس) */
+.rounded-table thead th {
+    background-color: #f8fafc;
+    color: #64748b;
+    font-weight: 600;
+}
 /* تنسيق السهم الصغير تحت التلميح */
 #chartjs-tooltip::after {
     content: "";
@@ -541,13 +591,13 @@ body.dark-theme select {
     border-radius: 16px;
     padding: 24px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-    
+
     /* التعديلات المهمة هنا 👇 */
     flex: 1;         /* 1. يسمح للكارت بالتمدد ليأخذ المساحة الفارغة */
     min-width: 300px; /* 2. أقل عرض للكارت عشان ميبقاش صغير جداً */
     max-width: none;  /* 3. مهم جداً: إزالة الحد الأقصى للعرض */
     width: 100%;      /* 4. يأخذ العرض المتاح */
-    
+
     position: relative;
     box-sizing: border-box;
 }
@@ -567,9 +617,244 @@ body.dark-theme select {
 .db-icon-blue img {
     width: 24px !important;        /* حجم الأيقونة */
     height: 24px !important;
-    
+
     /* هذا الفلتر سحري: سيحول لون الأيقونة الأسود إلى الأزرق الموجود في التصميم */
     filter: invert(32%) sepia(80%) saturate(2000%) hue-rotate(210deg) brightness(100%) contrast(102%);
+}
+/* تنسيق الحالة معلق */
+.status.pending {
+    background-color: #fff7ed;
+    color: #9a3412;
+    padding: 6px 14px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+/* تنسيق الصورة وتلوينها */
+.status.pending .icon-colored {
+    width: 16px;
+    height: 16px;
+    
+    /* هذا السطر هو الذي يغير اللون إلى البني (#9a3412) */
+    filter: invert(24%) sepia(68%) saturate(2363%) hue-rotate(345deg) brightness(93%) contrast(92%);
+}
+body{
+   background-color: #F2F2F2;
+}
+
+/* تنسيق الحاوية لتوزيع العناصر يمين ويسار */
+.top-header {
+    display: flex;
+    justify-content: space-between; /* يفصل العنوان عن الأزرار */
+    align-items: center;
+    padding: 10px 0;
+    margin-bottom: 20px;
+    direction: rtl; /* اتجاه عربي */
+}
+
+/* تنسيق النصوص (العنوان) */
+.page-title h2 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+    margin: 0 0 5px 0;
+}
+
+.page-title p {
+    font-size: 12px;
+    color: #666;
+    margin: 0;
+}
+
+/* تنسيق مجموعة الأزرار */
+.actions-group {
+    display: flex;
+    gap: 10px; /* مسافة بين الزرين */
+}
+
+/* تنسيق الأزرار (نفس شكل الصورة) */
+.btn-outline {
+    background-color: white;
+    border: 1px solid #e2e8f0; /* حدود رمادية فاتحة */
+    border-radius: 6px;        /* انحناء الحواف */
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;                  /* مسافة بين النص والأيقونة */
+    transition: all 0.2s ease;
+    height: 38px;
+    font-family: inherit;      /* استخدام نفس خط الموقع */
+}
+
+.btn-outline:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e0;
+}
+
+/* حجم الأيقونات داخل الأزرار */
+.icon-sm {
+    width: 16px;
+    height: 16px;
+    opacity: 0.7; /* جعل اللون هادئ قليلاً */
+}
+
+/* === تنسيق القائمة المنسدلة (Dropdown) === */
+.filter-wrapper {
+    position: relative; /* ضروري عشان القائمة تظهر تحته */
+}
+
+.filter-menu {
+    display: none; /* مخفية افتراضياً */
+    position: absolute;
+    top: 100%;
+    left: 0; /* تظهر محاذية لليسار */
+    margin-top: 5px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    min-width: 140px;
+    z-index: 100;
+}
+
+.filter-menu.show {
+    display: block; /* تظهر عند إضافة كلاس show */
+}
+
+.filter-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.filter-menu li a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #333;
+    font-size: 13px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.filter-menu li:last-child a {
+    border-bottom: none;
+}
+
+.filter-menu li a:hover {
+    background-color: #f8fafc;
+    color: #000;
+}
+/* 1. تنسيق الحاوية الأب (التي تضم العنوان والأزرار) */
+/* ملاحظة: تأكدي أن الديف الذي يجمعهم يحمل هذا الكلاس أو أضيفي هذه الخصائص له */
+.top-header, .filter-bar {
+    display: flex;
+    justify-content: space-between; /* يفصل العنوان يمين والأزرار يسار */
+    align-items: center;
+    direction: rtl; /* اتجاه عربي */
+    padding: 10px 0;
+    background-color: transparent; /* إزالة أي خلفية قديمة */
+}
+
+/* 2. تنسيق الأزرار لتصبح بيضاء بحدود رمادية (مثل الصورة) */
+.btn {
+    background-color: #ffffff;      /* خلفية بيضاء */
+    border: 1px solid #e2e8f0;      /* حدود رمادية ناعمة */
+    border-radius: 8px;             /* حواف دائرية */
+    padding: 8px 16px;              /* مساحة داخلية */
+    color: #1f2937;                 /* لون النص أسود غامق */
+    font-size: 14px;
+    font-family: inherit;           /* نفس خط الموقع */
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;           /* لضبط النص بجانب الأيقونة */
+    align-items: center;
+    gap: 8px;                       /* مسافة بين النص والصورة */
+    transition: all 0.2s ease-in-out;
+    height: 40px;                   /* توحيد ارتفاع الأزرار */
+}
+
+/* تأثير عند مرور الماوس على الزر */
+.btn:hover {
+    background-color: #f8fafc;      /* رمادي فاتح جداً عند اللمس */
+    border-color: #cbd5e0;
+}
+
+/* تنسيق الصور (الأيقونات) داخل الأزرار */
+.btn img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    /* (اختياري) لتقليل حدة لون الأيقونة قليلاً لتناسب التصميم الهادئ */
+    opacity: 0.8; 
+}
+
+/* 3. تنسيق حاوية القائمة المنسدلة */
+.filter-wrapper {
+    position: relative; /* ضروري عشان القائمة تظهر تحته */
+    display: inline-block;
+}
+
+/* 4. تنسيق القائمة المخفية نفسها */
+.filter-menu {
+    display: none; /* مخفي افتراضياً */
+    position: absolute;
+    top: 100%;       /* يظهر تحت الزر مباشرة */
+    left: 0;         /* محاذاة لليسار */
+    margin-top: 8px; /* مسافة صغيرة من الزر */
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); /* ظل خفيف */
+    min-width: 160px;
+    z-index: 50;     /* ليظهر فوق العناصر الأخرى */
+    overflow: hidden;
+}
+
+/* إظهار القائمة (يتم تفعيله بالجافاسكريبت بإضافة كلاس show) */
+.filter-menu.show {
+    display: block;
+}
+
+/* تنسيق عناصر القائمة الداخلية */
+.filter-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.filter-menu li {
+    padding: 10px 15px;
+    font-size: 14px;
+    color: #4b5563;
+    cursor: pointer;
+    border-bottom: 1px solid #f3f4f6;
+    transition: background 0.2s;
+}
+
+.filter-menu li:last-child {
+    border-bottom: none;
+}
+
+.filter-menu li:hover {
+    background-color: #f9fafb; /* لون عند الوقوف على الخيار */
+    color: #111827;
+}
+
+/* 5. تجميع الأزرار بجانب بعضها */
+/* إذا كانت الأزرار داخل div يجمعهم */
+.right-controls, .buttons-group {
+    display: flex;
+    gap: 12px; /* مسافة بين زر الأقسام وزر التاريخ */
+}
+.filterss{
+  direction: ltr;
 }
 </style>
 </head>
@@ -587,7 +872,7 @@ body.dark-theme select {
 </div>
 
     <div class="icons">
-       <label for="showNotifications" class="icon"><img src="/image/notification-2.svg" alt=""></label>
+       <label for="showNotifications" class="icon"><img src="/image/notification-2.svg" alt="" class="no-dark-svg"></label>
 
 <input type="checkbox" id="showNotifications" hidden>
 
@@ -604,16 +889,16 @@ body.dark-theme select {
 
         <i class="icon">
               <a href="متجر الثيمات.html" class="iconss ">
-        <img src="/image/icons/Outline/Computers, Devices, Electronics/game.svg" alt="">
+        <img src="/image/icons/Outline/Computers, Devices, Electronics/game.svg" class="no-dark-svg" alt="">
     </a>
         </i>
         <i class="icon">  <a href="app.html" class="iconss ">
-         <img src="/image/icons/Outline/setting/category.svg">
+         <img src="/image/icons/Outline/setting/category.svg" class="no-dark-svg">
 
     </a></i>
     </a></i>
      <i class="icon" id="theme-toggle" style="cursor: pointer;">
-    <img src="image/icons/Outline/Weather/moon.svg">
+    <img src="image/icons/Outline/Weather/moon.svg" class="no-dark-svg">
 </i>
 </i>
     </div>
@@ -639,8 +924,10 @@ body.dark-theme select {
     </div>
 
     <ul class="menu-list">
-      <li><a href="باقه المتجر.html"><img src="/image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/shop.svg" alt=""> باقه المنتجات</a></li>
-      <li><a href="المحفظه.html" class="menu-link"><img src="/image/icons/Outline/Money/wallet-3.svg" alt="">المحفظة والفواتير</a></li>
+      <li><a href="باقه المتجر.html"><img src="/image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/shop.svg" 
+        alt=""class="no-dark-svg"> باقه المنتجات</a></li>
+      <li><a href="المحفظه.html" class="menu-link"><img src="/image/icons/Outline/Money/wallet-3.svg " class="no-dark-svg"
+        alt="">المحفظة والفواتير</a></li>
       <li class="logout"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</li>
     </ul>
   </div>
@@ -656,7 +943,10 @@ body.dark-theme select {
     <header>
       <div>
         <h2 style="margin:0">حياك الله في متجرك</h2>
-        <p style="color:var(--muted);margin:0;font-size:14px">باشر بمتابعة بياناتك…</p>
+        <p style="margin:0;font-size:14px">باشر بمتابعة طلباتك...</p>
+        <br>
+        <br>
+
       </div>
     </header>
 
@@ -718,7 +1008,7 @@ body.dark-theme select {
 
     <!-- GRID -->
   <div class="layout">
-    
+
     <div class="chart-card">
         <div class="card-header">
             <div class="badge-gray">آخر 7 أيام</div>
@@ -733,8 +1023,8 @@ body.dark-theme select {
     </div>
 
     <div class="chart-card">
-      
-        <div class="dotted-line-helper"></div>
+
+
 
         <div class="card-header">
             <div class="tabs-container">
@@ -761,7 +1051,7 @@ body.dark-theme select {
     <h2>أحدث الطلبات</h2>
     <p class="sub">تابع طلباتك بإنتظام</p>
 
-    <div class="filters">
+    <div class="filterss">
   <div class="filter-wrapper">
     <button class="btn">كل الأقسام <img src="image/icons/Outline/Arrow/arrow-down-1.svg"></button>
 
@@ -778,7 +1068,7 @@ body.dark-theme select {
         <button class="btn"> <img src="/image/icons/Outline/Arrow/arrow-3.svg">التاريخ الاحدث</button>
     </div>
 
-    <table>
+    <table class="rounded-table">
         <thead>
             <tr>  <th><input type="checkbox"></th>
                 <th>رقم الطلب</th>
@@ -806,9 +1096,9 @@ body.dark-theme select {
             <td>2026</td>
             <td>ماستركارد</td>
             <td>299.00 <img class="rll" src="/image/Saudi_Riyal_Symbol.svg.png"></td>
-            <td><span class="status paid">تم الدفع ✔</span></td>
-            <td><span class="status done">مكتمل ✔</span></td>
-            <td class="actions"><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
+            <td><span class="status paid">تم الدفع <i class="fa-regular fa-circle-check"></i></span></td>
+            <td><span class="status paid">مكتمل <i class="fa-regular fa-circle-check"></i></span></td>
+            <td class="actionss"><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
 
         </tr>
 
@@ -822,9 +1112,13 @@ body.dark-theme select {
             <td>2026</td>
             <td>فيزا</td>
             <td>299.00 <img class="rll" src="/image/Saudi_Riyal_Symbol.svg.png"></td>
-            <td><span class="status pending">معلق</span></td>
-            <td><span class="status pending">قيد التنفيذ 🔄</span></td>
-            <td class="actions"><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
+            <td><span class="status pending">معلق
+               <img src="image/icons/Outline/Arrow/refresh.svg" alt="icon" class="icon-colored">
+            </span></td>
+        <td><span class="status processing">قيد التنفيذ
+                        <img src="/image/icons/Outline/Arrow/refresh.svg" class="status-img" alt="icon">
+                    </span></td>
+            <td class="actionss"><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
 
         </tr>
 
@@ -838,9 +1132,9 @@ body.dark-theme select {
             <td>2026</td>
             <td>باي بال</td>
             <td>299.00 <img class="rll" src="/image/Saudi_Riyal_Symbol.svg.png"></td>
-            <td><span class="status paid">تم الدفع ✔</span></td>
-            <td><span class="status done">مكتمل ✔</span></td>
-            <td class="actions"><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
+            <td><span class="status paid">تم الدفع <i class="fa-regular fa-circle-check"></i></span></td>
+            <td><span class="status paid">مكتمل <i class="fa-regular fa-circle-check"></i></span></td>
+            <td class="actionss"><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
 
         </tr>
 
@@ -854,9 +1148,9 @@ body.dark-theme select {
             <td>2026</td>
             <td>ماستركارد</td>
             <td>299.00.<img class="rll" src="/image/Saudi_Riyal_Symbol.svg.png"></td>
-            <td><span class="status notpaid">غير مدفوع ✖</span></td>
-            <td><span class="status failed">ملغي ✖</span></td>
-            <td class="actions"><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
+            <td><span class="status notpaid">غير مدفوع  <i class="fa-regular fa-circle-xmark"></i></span></td>
+            <td><span class="status failed">ملغي  <i class="fa-regular fa-circle-xmark"></i></span></td>
+            <td class="actionss"><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
 
         </tr>
 
@@ -885,7 +1179,7 @@ body.dark-theme select {
 
         <li  class="active" >
             <a href="home.html">
-                <span class="icon"><img src="/image/icons/Outline/Essetional/home-2.svg" alt=""></span> الرئيسية
+                <span class="icon"><img src="/image/icons/Outline/Essetional/home-2.svg" alt=""class="no-dark-svg" ></span> الرئيسية
             </a>
         </li>
 
@@ -894,7 +1188,7 @@ body.dark-theme select {
         <li class="has-submenu ">
     <div class="menu-item">
 
-            <span class="icon"><img src="image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/shopping-cart.svg" alt=""></span> الطلبات
+            <span class="icon"><img src="image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/shopping-cart.svg" alt=""class="no-dark-svg"></span> الطلبات
 
         <span class="arrow"><i class="fa-solid fa-angle-down"></i></span>
     </div>
@@ -911,7 +1205,8 @@ body.dark-theme select {
        <li class="has-submenu">
     <div class="menu-item">
 
-            <span class="icon"><img src="/image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/shop-add.svg" alt=""></span> المنتجات
+            <span class="icon"><img src="/image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/shop-add.svg"
+              class="no-dark-svg" alt=""></span> المنتجات
 
         <span class="arrow"><i class="fa-solid fa-angle-down"></i></span>
     </div>
@@ -926,14 +1221,14 @@ body.dark-theme select {
 
         <li>
             <a href="العملاء.html">
-                <span class="icon"><img src="/image/icons/Outline/users/profile-2user.svg" alt=""></span> العملاء
+                <span class="icon"><img src="/image/icons/Outline/users/profile-2user.svg" class="no-dark-svg" alt=""></span> العملاء
             </a>
         </li>
 
         <li>
                        <a href="/التقارير.html">
 
-                <span class="icon"><img src="/image/icons/Outline/Business/chart-1.svg" alt=""></span> التقارير
+                <span class="icon"><img src="/image/icons/Outline/Business/chart-1.svg"class="no-dark-svg" alt=""></span> التقارير
             </a>
         </li>
 
@@ -945,7 +1240,7 @@ body.dark-theme select {
 
         <li>
             <a href="الصفحه التعريفيه.html">
-                <span class="icon"><img src="/image/icons/Outline/Archive,time/book-saved.svg" alt=""></span> الصفحات التعريفية
+                <span class="icon"><img src="/image/icons/Outline/Archive,time/book-saved.svg"  class="no-dark-svg" alt=""></span> الصفحات التعريفية
             </a>
         </li>
 
@@ -959,13 +1254,13 @@ body.dark-theme select {
 
         <li>
             <a href="تفعيل الشحن.html">
-                <span class="icon"><img src="/image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/ship.svg" alt=""></span> تفعيل الشحن
+                <span class="icon"><img src="/image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/ship.svg" class="no-dark-svg" alt=""></span> تفعيل الشحن
             </a>
         </li>
 
         <li>
             <a href="خمات الذكاء الصناعي فعيل.html">
-                <span class="icon"><img src="/image/icons/Outline/content edit/task.svg" alt=""></span> خدمات الذكاء الاصطناعي
+                <span class="icon"><img src="/image/icons/Outline/content edit/task.svg" class="no-dark-svg" alt=""></span> خدمات الذكاء الاصطناعي
             </a>
         </li>
 
@@ -973,13 +1268,13 @@ body.dark-theme select {
 
         <li>
             <a href="الموردين.html">
-                <span class="icon"><img src="/image/icons/Outline/Search,Astrology,Building/building.svg" alt=""></span> المستودعات السعودية
+                <span class="icon"><img src="/image/icons/Outline/Search,Astrology,Building/building.svg" class="no-dark-svg" alt=""></span> المستودعات السعودية
             </a>
         </li>
 
         <li>
             <a href="المنتجات الرقميه2.html">
-                <span class="icon"><img src="/image/icons/Outline/Computers, Devices, Electronics/monitor-mobbile.svg" alt=""></span> المنتجات الرقمية
+                <span class="icon"><img src="/image/icons/Outline/Computers, Devices, Electronics/monitor-mobbile.svg" class="no-dark-svg" alt=""></span> المنتجات الرقمية
             </a>
         </li>
 
@@ -1011,40 +1306,7 @@ body.dark-theme select {
 
 
 
-</script>
-<script>
-const themeToggle = document.getElementById('theme-toggle');
-let isDark = false;
-
-themeToggle.addEventListener('click', () => {
-    isDark = !isDark;
-
-    if (isDark) {
-
-      // عند التحويل للوضع الغامق
-document.body.style.backgroundColor = '#f6f6f6';
-
-
-        document.documentElement.style.filter = 'invert(1) hue-rotate(180deg)';
-
-
-        const media = document.querySelectorAll('img, video, .profile-img, .logo');
-        media.forEach(item => item.style.filter = 'invert(1) hue-rotate(180deg)');
-
-        themeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
-    } else {
-        // العودة للوضع الطبيعي
-        document.documentElement.style.filter = 'none';
-
-        const media = document.querySelectorAll('img, video, .profile-img, .logo');
-        media.forEach(item => item.style.filter = 'none');
-
-        // العودة لأيقونة القمر
-        themeToggle.querySelector('i').classList.replace('fa-sun', 'fa-moon');
-    }
-});
-  </script>
- <script>
+</script> <script>
 
     Chart.defaults.color = '#aaa';
 
@@ -1056,7 +1318,7 @@ document.body.style.backgroundColor = '#f6f6f6';
         if (!tooltipEl) {
             tooltipEl = document.createElement('div');
             tooltipEl.className = 'chartjs-tooltip'; // إضافة كلاس للتميز
-            
+
             // تطبيق الستايل مباشرة هنا لضمان عدم تأثره بأي CSS خارجي
             Object.assign(tooltipEl.style, {
                 opacity: 0,
@@ -1067,7 +1329,7 @@ document.body.style.backgroundColor = '#f6f6f6';
                 pointerEvents: 'none',
                 padding: '8px 12px',
                 boxShadow: '0 4px 15px rgba(0,0,0,0.15)',
-                fontFamily: "'Tajawal', sans-serif",
+
                 fontWeight: '800',
                 fontSize: '14px',
                 transform: 'translate(-50%, -120%)',
@@ -1110,8 +1372,8 @@ document.body.style.backgroundColor = '#f6f6f6';
         // جلب النص (القيمة)
         if (tooltip.body) {
             const bodyLines = tooltip.body.map(b => b.lines);
-            const value = bodyLines[0][0].replace(/[^0-9.]/g, ''); 
-            
+            const value = bodyLines[0][0].replace(/[^0-9.]/g, '');
+
             // وضع النص داخل التلميح (بدون مسح السهم)
             // نستخدم insertAdjacentHTML أو نحدث النص قبل السهم
             tooltipEl.firstChild.nodeValue = ""; // تفريغ النص القديم
@@ -1133,10 +1395,15 @@ document.body.style.backgroundColor = '#f6f6f6';
         // === هنا التعديل الجوهري للإحداثيات ===
         // بما أننا داخل الحاوية (relative)، نستخدم tooltip.caretX مباشرة
         // دون الحاجة لحساب موقع الـ canvas في الصفحة
-        
+
         tooltipEl.style.opacity = 1;
         tooltipEl.style.left = tooltip.caretX + 'px';
         tooltipEl.style.top = tooltip.caretY + 'px';
+
+        // إظهار التلميح
+
+
+
     };
 
     // --- 1. الرسم البياني للأعمدة ---
@@ -1169,7 +1436,7 @@ document.body.style.backgroundColor = '#f6f6f6';
 
     // --- 2. الرسم البياني الخطي ---
     const ctxLine = document.getElementById('lineChart').getContext('2d');
-    
+
     let gradient = ctxLine.createLinearGradient(0, 0, 0, 400);
     gradient.addColorStop(0, 'rgba(214, 44, 72, 0.1)');
     gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
@@ -1184,8 +1451,9 @@ document.body.style.backgroundColor = '#f6f6f6';
                 data: [15, 17, 19, 21, 22, 23, 24, 23, 21, 18, 16, 15, 16, 18, 22, 26, 28, 28.5, 29, 32, 35, 38, 37, 34, 30, 26, 26, 26, 26, 26, 26],
                 borderColor: '#D62C48',
                 borderWidth: 2,
-                backgroundColor: gradient,
-                fill: true,
+            backgroundColor: gradient,
+    fill: true,
+
                 tension: 0.4,
                 pointRadius: 0,
                 pointHoverRadius: 6,
@@ -1206,8 +1474,8 @@ document.body.style.backgroundColor = '#f6f6f6';
             scales: {
                 x: {
                     grid: { display: false, drawBorder: false },
-                    ticks: { 
-                        color: '#888', 
+                    ticks: {
+                        color: '#888',
                         font: { size: 10 },
                         maxTicksLimit: 31,
                         callback: function(val) { return this.getLabelForValue(val); }
@@ -1229,6 +1497,59 @@ document.body.style.backgroundColor = '#f6f6f6';
         }
     });
 </script>
+<script>
+const themeToggle = document.getElementById('theme-toggle');
+let isDark = false;
+
+// تخزين الألوان الأصلية للSVG تحت topbar و aside
+const svgImages = document.querySelectorAll('.topbar img[src$=".svg"], aside img[src$=".svg"], .topbar svg, aside svg');
+const originalSVGColors = [];
+
+svgImages.forEach(item => {
+    originalSVGColors.push({
+        el: item,
+        fill: item.style.fill || '',
+        stroke: item.style.stroke || '',
+        filter: item.style.filter || ''
+    });
+});
+
+themeToggle.addEventListener('click', () => {
+    isDark = !isDark;
+
+    const media = document.querySelectorAll('img, video, .profile-img, .logo');
+
+    if (isDark) {
+        // الداكن
+        document.documentElement.style.filter = 'invert(1) hue-rotate(180deg)';
+        media.forEach(item => item.style.filter = 'invert(1) hue-rotate(180deg)');
+
+        // SVG فقط تحت topbar و aside
+        svgImages.forEach(item => {
+            item.style.filter = 'invert(1)';
+            item.style.fill = '#fff';
+            item.style.stroke = '#fff';
+        });
+
+        themeToggle.querySelector('i').classList.replace('fa-moon', 'fa-sun');
+    } else {
+        // الوضع العادي
+        document.documentElement.style.filter = 'none';
+        media.forEach(item => item.style.filter = 'none');
+
+        // استرجاع ألوان SVG الأصلية
+        originalSVGColors.forEach(obj => {
+            obj.el.style.filter = obj.filter;
+            obj.el.style.fill = obj.fill;
+            obj.el.style.stroke = obj.stroke;
+        });
+
+        themeToggle.querySelector('i').classList.replace('fa-sun', 'fa-moon');
+    }
+});
+</script>
+
+
 <script src="/assests/js/home.js"></script>
 
 <script src="/assests/main.js"></script>

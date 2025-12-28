@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <title>الطلبات</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -383,7 +383,7 @@ body{
    (أقل من 992 بيكسل)
    ========================================================== */
 @media (max-width: 992px) {
-    
+
     /* 1. القائمة الجانبية (Sidebar) */
     .sidebar {
         transform: translateX(100%); /* إخراج القائمة خارج الشاشة يميناً */
@@ -415,14 +415,14 @@ body{
         margin-right: 0 !important; /* إلغاء الهامش الأيمن لأن القائمة اختفت */
         padding-top: 80px;
     }
-    
+
     .topbar {
         padding-right: 20px !important; /* إلغاء الفراغ المخصص للقائمة في الشريط العلوي */
     }
-    
+
     /* إخفاء شريط البحث العلوي الكبير في الموبايل لتوفير مساحة */
     .center-section, .search-wrapper {
-        display: none !important; 
+        display: none !important;
     }
 
     /* 3. شريط الفلاتر والأزرار (Filter Bar) */
@@ -439,9 +439,9 @@ body{
     }
 
     /* جعل جميع الأزرار وحقول الإدخال بعرض الشاشة الكامل لسهولة اللمس */
-    .btn-outline, 
-    .date-wrapper, 
-    .date-input, 
+    .btn-outline,
+    .date-wrapper,
+    .date-input,
     .dropdown-wrapper,
     .dropdown-wrapper button,
     .left-search .boxe {
@@ -449,19 +449,33 @@ body{
         justify-content: center; /* توسيط الكلام داخل الأزرار */
         box-sizing: border-box;
     }
-    
+
     .date-input {
         text-align: center; /* توسيط التاريخ */
         padding-right: 10px;
     }
 }
+/* تنسيق الصورة وتلوينها */
+.status.pending .icon-colored {
+    width: 16px;
+    height: 16px;
 
+    /* هذا السطر هو الذي يغير اللون إلى البني (#9a3412) */
+    filter: invert(24%) sepia(68%) saturate(2363%) hue-rotate(345deg) brightness(93%) contrast(92%);
+}
+.status.processing .status-img {
+    width: 16px;   /* عرض الصورة */
+    height: 16px;
+    
+    /* هذا الفلتر سيحول لون الصورة الأسود إلى الأزرق الغامق (#1e40af) */
+    filter: invert(18%) sepia(96%) saturate(3855%) hue-rotate(225deg) brightness(91%) contrast(97%);
+}
 /* ==========================================================
    إعدادات الشاشات الصغيرة جداً (الموبايل)
    (أقل من 600 بيكسل)
    ========================================================== */
 @media (max-width: 600px) {
-    
+
     /* 4. الجدول (Table) - أهم جزء */
     .table-box {
         display: block;
@@ -491,7 +505,7 @@ body{
         width: 100%; /* زر "طلب جديد" بعرض الشاشة */
         text-align: center;
     }
-    
+
     /* شريط الحالات (تم الدفع، ملغي..) قابل للسحب يمين ويسار */
     .status-filter {
         display: flex;
@@ -501,7 +515,27 @@ body{
         gap: 10px;
     }
 }
+/* تنسيق الحالة الخضراء (تم التوصيل) */
+.status.delivered {
+    background-color: #dcfce7;  /* خلفية خضراء فاتحة (نعناعي) */
+    color: #166534;             /* لون النص والأيقونة أخضر غامق */
+    padding: 6px 14px;          /* مساحة داخلية */
+    border-radius: 50px;        /* حواف دائرية بالكامل */
 
+    /* تنسيق لضبط الأيقونة بجانب النص */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;                   /* مسافة بين الكلمة والأيقونة */
+    font-weight: 500;           /* سمك الخط */
+    font-size: 13px;            /* حجم الخط */
+    white-space: nowrap;        /* منع النص من النزول لسطر ثاني */
+}
+
+/* تنسيق حجم الأيقونة */
+.status.delivered i {
+    font-size: 15px;            /* حجم الأيقونة أكبر قليلاً من النص */
+}
 </style>
 
 
@@ -519,7 +553,7 @@ body{
 </div>
 
     <div class="icons">
-       <label for="showNotifications" class="icon"><img src="/image/notification-2.svg" alt=""></label>
+       <label for="showNotifications" class="icon"><img src="/image/notification-2.svg" alt="" class="no-dark-svg"></label>
 
 <input type="checkbox" id="showNotifications" hidden>
 
@@ -536,16 +570,16 @@ body{
 
         <i class="icon">
               <a href="متجر الثيمات.html" class="iconss ">
-        <img src="/image/icons/Outline/Computers, Devices, Electronics/game.svg" alt="">
+        <img src="/image/icons/Outline/Computers, Devices, Electronics/game.svg" class="no-dark-svg" alt="">
     </a>
         </i>
         <i class="icon">  <a href="app.html" class="iconss ">
-         <img src="/image/icons/Outline/setting/category.svg">
+         <img src="/image/icons/Outline/setting/category.svg" class="no-dark-svg">
 
     </a></i>
     </a></i>
      <i class="icon" id="theme-toggle" style="cursor: pointer;">
-    <img src="image/icons/Outline/Weather/moon.svg">
+    <img src="image/icons/Outline/Weather/moon.svg" class="no-dark-svg">
 </i>
 </i>
     </div>
@@ -571,8 +605,10 @@ body{
     </div>
 
     <ul class="menu-list">
-      <li><a href="باقه المتجر.html"><img src="/image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/shop.svg" alt=""> باقه المنتجات</a></li>
-      <li><a href="المحفظه.html" class="menu-link"><img src="/image/icons/Outline/Money/wallet-3.svg" alt="">المحفظة والفواتير</a></li>
+      <li><a href="باقه المتجر.html"><img src="/image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/shop.svg" 
+        alt=""class="no-dark-svg"> باقه المنتجات</a></li>
+      <li><a href="المحفظه.html" class="menu-link"><img src="/image/icons/Outline/Money/wallet-3.svg " class="no-dark-svg"
+        alt="">المحفظة والفواتير</a></li>
       <li class="logout"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</li>
     </ul>
   </div>
@@ -588,9 +624,9 @@ body{
 
         <li class="section-title">عام</li>
 
-        <li  class="active" >
+        <li  >
             <a href="home.html">
-                <span class="icon"><img src="/image/icons/Outline/Essetional/home-2.svg" alt=""></span> الرئيسية
+                <span class="icon"><img src="/image/icons/Outline/Essetional/home-2.svg" alt=""class="no-dark-svg" ></span> الرئيسية
             </a>
         </li>
 
@@ -599,16 +635,16 @@ body{
         <li class="has-submenu ">
     <div class="menu-item">
 
-            <span class="icon"><img src="image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/shopping-cart.svg" alt=""></span> الطلبات
+            <span class="icon"><img src="image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/shopping-cart.svg" alt=""class="no-dark-svg"></span> الطلبات
 
         <span class="arrow"><i class="fa-solid fa-angle-down"></i></span>
     </div>
 
     <!-- القائمة اللي هتظهر -->
     <ul class="submenu">
-               <li  class="active" ><a href="الطلبات.html">الطلبات</a></li>
+               <li  class="active"><a href="الطلبات.html">الطلبات</a></li>
 
-       <li><a href="قسائم.html">القسائم</a></li>
+        <li><a href="قسائم.html">القسائم</a></li>
     </ul>
 </li>
 
@@ -616,7 +652,8 @@ body{
        <li class="has-submenu">
     <div class="menu-item">
 
-            <span class="icon"><img src="/image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/shop-add.svg" alt=""></span> المنتجات
+            <span class="icon"><img src="/image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/shop-add.svg"
+              class="no-dark-svg" alt=""></span> المنتجات
 
         <span class="arrow"><i class="fa-solid fa-angle-down"></i></span>
     </div>
@@ -631,14 +668,14 @@ body{
 
         <li>
             <a href="العملاء.html">
-                <span class="icon"><img src="/image/icons/Outline/users/profile-2user.svg" alt=""></span> العملاء
+                <span class="icon"><img src="/image/icons/Outline/users/profile-2user.svg" class="no-dark-svg" alt=""></span> العملاء
             </a>
         </li>
 
         <li>
                        <a href="/التقارير.html">
 
-                <span class="icon"><img src="/image/icons/Outline/Business/chart-1.svg" alt=""></span> التقارير
+                <span class="icon"><img src="/image/icons/Outline/Business/chart-1.svg"class="no-dark-svg" alt=""></span> التقارير
             </a>
         </li>
 
@@ -650,7 +687,7 @@ body{
 
         <li>
             <a href="الصفحه التعريفيه.html">
-                <span class="icon"><img src="/image/icons/Outline/Archive,time/book-saved.svg" alt=""></span> الصفحات التعريفية
+                <span class="icon"><img src="/image/icons/Outline/Archive,time/book-saved.svg"  class="no-dark-svg" alt=""></span> الصفحات التعريفية
             </a>
         </li>
 
@@ -664,13 +701,13 @@ body{
 
         <li>
             <a href="تفعيل الشحن.html">
-                <span class="icon"><img src="/image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/ship.svg" alt=""></span> تفعيل الشحن
+                <span class="icon"><img src="/image/icons/Outline/Security,car,delivery,Crypto%20Currency,shop/ship.svg" class="no-dark-svg" alt=""></span> تفعيل الشحن
             </a>
         </li>
 
         <li>
             <a href="خمات الذكاء الصناعي فعيل.html">
-                <span class="icon"><img src="/image/icons/Outline/content edit/task.svg" alt=""></span> خدمات الذكاء الاصطناعي
+                <span class="icon"><img src="/image/icons/Outline/content edit/task.svg" class="no-dark-svg" alt=""></span> خدمات الذكاء الاصطناعي
             </a>
         </li>
 
@@ -678,13 +715,13 @@ body{
 
         <li>
             <a href="الموردين.html">
-                <span class="icon"><img src="/image/icons/Outline/Search,Astrology,Building/building.svg" alt=""></span> المستودعات السعودية
+                <span class="icon"><img src="/image/icons/Outline/Search,Astrology,Building/building.svg" class="no-dark-svg" alt=""></span> المستودعات السعودية
             </a>
         </li>
 
         <li>
             <a href="المنتجات الرقميه2.html">
-                <span class="icon"><img src="/image/icons/Outline/Computers, Devices, Electronics/monitor-mobbile.svg" alt=""></span> المنتجات الرقمية
+                <span class="icon"><img src="/image/icons/Outline/Computers, Devices, Electronics/monitor-mobbile.svg" class="no-dark-svg" alt=""></span> المنتجات الرقمية
             </a>
         </li>
 
@@ -782,15 +819,19 @@ body{
                 <th>العميل</th>
                 <th>اسم المنتج</th>
                 <th>رقم الطلب</th>
-                <th></th>
+              <td><input type="checkbox"></td>
 </tr>
 </thead>
 
 <tbody>
                 <tr>
                     <td><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
-                    <td><span class="status delivered">تم التوصيل</span></td>
-                    <td><span class="status paid">تم الدفع</span></td>
+                    <td><span class="status delivered">تم التوصيل
+                       <i class="fa-regular fa-circle-check"></i>
+                    </span></td>
+                    <td><span class="status paid">تم الدفع
+                       <i class="fa-regular fa-circle-check"></i>
+                    </span></td>
                     <td>299.00 ﷼</td>
                     <td class="hide-mobile">ماستركارد</td>
                     <td class="hide-mobile">29\10\2025</td>
@@ -807,8 +848,12 @@ body{
 
                 <tr>
                     <td><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
-                    <td><span class="status processing">قيد التنفيذ</span></td>
-                    <td><span class="status pending">معلق</span></td>
+                    <td><span class="status processing">قيد التنفيذ
+                        <img src="/image/icons/Outline/Arrow/refresh.svg" class="status-img" alt="icon">
+                    </span></td>
+                    <td><span class="status pending">معلق
+                      <img src="image/icons/Outline/Arrow/refresh.svg" alt="icon" class="icon-colored">
+                    </span></td>
                     <td>299.00 ﷼</td>
                     <td class="hide-mobile">فيزا</td>
                     <td class="hide-mobile">29\10\2025</td>
@@ -823,8 +868,12 @@ body{
 
                 <tr>
                     <td><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
-                    <td><span class="status delivered">تم التوصيل</span></td>
-                    <td><span class="status paid">تم الدفع</span></td>
+                    <td><span class="status delivered">تم التوصيل
+                       <i class="fa-regular fa-circle-check"></i>
+                    </span></td>
+                    <td><span class="status paid">تم الدفع
+                       <i class="fa-regular fa-circle-check"></i>
+                    </span></td>
                     <td>299.00 ﷼</td>
                     <td class="hide-mobile">باي بال</td>
                     <td class="hide-mobile">29\10\2025</td>
@@ -839,8 +888,12 @@ body{
 
                 <tr>
                     <td><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
-                    <td><span class="status canceled">ملغي</span></td>
-                    <td><span class="status notpaid">غير مدفوع</span></td>
+                    <td><span class="status canceled">ملغي
+                      <i class="fa-regular fa-circle-xmark"></i>
+                    </span></td>
+                    <td><span class="status notpaid">غير مدفوع
+                      <i class="fa-regular fa-circle-xmark"></i>
+                    </span></td>
                     <td>299.00 ﷼</td>
                     <td class="hide-mobile">ماستركارد</td>
                     <td class="hide-mobile">29\10\2025</td>
@@ -855,8 +908,12 @@ body{
 
                 <tr>
                     <td><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
-                    <td><span class="status processing">قيد التنفيذ</span></td>
-                    <td><span class="status pending">معلق</span></td>
+                    <td><span class="status processing">قيد التنفيذ
+                      <img src="/image/icons/Outline/Arrow/refresh.svg" class="status-img" alt="icon">
+                    </span></td>
+                    <td><span class="status pending">معلق
+                     <img src="image/icons/Outline/Arrow/refresh.svg" alt="icon" class="icon-colored">
+                    </span></td>
                     <td>299.00 ﷼</td>
                     <td class="hide-mobile">فيزا</td>
                     <td class="hide-mobile">29\10\2025</td>
@@ -871,8 +928,15 @@ body{
 
                 <tr>
                     <td><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
-                    <td><span class="status delivered">تم التوصيل</span></td>
-                    <td><span class="status paid">تم الدفع</span></td>
+                 <td>
+    <span class="status delivered">
+        تم التوصيل
+        <i class="fa-regular fa-circle-check"></i>
+    </span>
+</td>
+                    <td><span class="status paid">تم الدفع
+                       <i class="fa-regular fa-circle-check"></i>
+                    </span></td>
                     <td>299.00 ﷼</td>
                     <td class="hide-mobile">باي بال</td>
                     <td class="hide-mobile">29\10\2025</td>
@@ -887,8 +951,12 @@ body{
 
                 <tr>
                     <td><img src="/image/icons/Outline/setting/more.svg" alt=""></td>
-                    <td><span class="status canceled">ملغي</span></td>
-                    <td><span class="status notpaid">غير مدفوع</span></td>
+                    <td><span class="status canceled">ملغي
+                      <i class="fa-regular fa-circle-xmark"></i>
+                    </span></td>
+                    <td><span class="status notpaid">غير مدفوع
+                      <i class="fa-regular fa-circle-xmark"></i>
+                    </span></td>
                     <td>299.00 ﷼</td>
                     <td class="hide-mobile">ماستركارد</td>
                     <td class="hide-mobile">29\10\2025</td>
@@ -910,17 +978,19 @@ body{
 <script>
   document.addEventListener("DOMContentLoaded", function () {
 
-  flatpickr("#dateRange", {
+flatpickr("#dateRange", {
     mode: "range",
     dateFormat: "m/d/Y",
     locale: "ar",
     showMonths: 2,
     static: true,
 
+defaultDate: [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
+
+
 
     onReady: function(selectedDates, dateStr, instance) {
       const container = instance.calendarContainer;
-
 
       const footer = document.createElement("div");
       footer.style.cssText = "display: flex; justify-content: space-between; padding: 10px; border-top: 1px solid #eee; direction: rtl;";
@@ -931,7 +1001,6 @@ body{
       `;
 
       container.appendChild(footer);
-
 
       footer.querySelector("#apply-btn").addEventListener("click", () => instance.close());
 
@@ -948,7 +1017,6 @@ body{
       }
     }
   });
-
   // كود المنتج الخاص بكِ (يبقى كما هو بدون تغيير)
   const productBtn = document.getElementById("productFilterBtn");
   const productMenu = document.getElementById("productFilterMenu");
